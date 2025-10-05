@@ -42,13 +42,13 @@ export function WardrobeItem({
 
   return (
     <Card 
-      className={`overflow-hidden hover-elevate transition-all ${
+      className={`overflow-hidden hover-elevate transition-all duration-300 hover:shadow-lg ${
         selectable ? "cursor-pointer" : ""
-      } ${selected ? "ring-2 ring-primary" : ""}`}
+      } ${selected ? "ring-2 ring-primary shadow-lg" : ""}`}
       onClick={handleClick}
       data-testid={`card-wardrobe-item-${item.id}`}
     >
-      <div className="aspect-square bg-muted flex items-center justify-center relative">
+      <div className="aspect-square bg-gradient-to-br from-muted to-muted/50 flex items-center justify-center relative">
         {item.imageUrl ? (
           <img 
             src={item.imageUrl} 
@@ -56,7 +56,7 @@ export function WardrobeItem({
             className="h-full w-full object-cover"
           />
         ) : (
-          <Shirt className="h-16 w-16 text-muted-foreground" />
+          <Shirt className="h-16 w-16 text-muted-foreground/50" />
         )}
         {onRemove && (
           <Button

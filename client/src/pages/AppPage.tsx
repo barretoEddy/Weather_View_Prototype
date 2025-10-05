@@ -91,22 +91,22 @@ export default function AppPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="container mx-auto px-4 py-8 md:px-8">
-        <div className="mb-8">
-          <h1 className="font-display text-3xl font-bold md:text-4xl">
+      <main className="container mx-auto px-4 py-8 md:px-8 max-w-7xl">
+        <div className="mb-10">
+          <h1 className="font-display text-3xl font-bold md:text-4xl bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">
             WeatherView
           </h1>
-          <p className="mt-2 text-muted-foreground">
+          <p className="mt-3 text-muted-foreground text-lg">
             Planeje sua viagem com inteligência climática
           </p>
         </div>
 
-        <Tabs defaultValue="search" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="search" data-testid="tab-search">
+        <Tabs defaultValue="search" className="space-y-8">
+          <TabsList className="grid w-full grid-cols-2 h-12">
+            <TabsTrigger value="search" data-testid="tab-search" className="text-base">
               Análise Climática
             </TabsTrigger>
-            <TabsTrigger value="wardrobe" data-testid="tab-wardrobe">
+            <TabsTrigger value="wardrobe" data-testid="tab-wardrobe" className="text-base">
               Guarda-Roupa Digital
             </TabsTrigger>
           </TabsList>
@@ -125,11 +125,16 @@ export default function AppPage() {
             )}
           </TabsContent>
 
-          <TabsContent value="wardrobe" className="space-y-6">
-            <div className="flex justify-between items-center">
-              <h2 className="font-display text-2xl font-semibold">
-                Meu Guarda-Roupa
-              </h2>
+          <TabsContent value="wardrobe" className="space-y-8">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+              <div>
+                <h2 className="font-display text-2xl font-semibold">
+                  Meu Guarda-Roupa
+                </h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Gerencie suas peças de roupa
+                </p>
+              </div>
               <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogTrigger asChild>
                   <Button data-testid="button-add-item">
@@ -150,12 +155,12 @@ export default function AppPage() {
             </div>
 
             {wardrobeItems.length === 0 ? (
-              <div className="rounded-lg bg-muted p-12 text-center">
-                <Sparkles className="mx-auto h-12 w-12 text-muted-foreground" />
-                <p className="mt-4 font-medium">Nenhuma peça cadastrada</p>
-                <p className="mt-1 text-sm text-muted-foreground">
+              <div className="rounded-xl border-2 border-dashed bg-muted/30 p-16 text-center">
+                <Sparkles className="mx-auto h-16 w-16 text-muted-foreground/50" />
+                <p className="mt-6 font-semibold text-lg">Nenhuma peça cadastrada</p>
+                <p className="mt-2 text-sm text-muted-foreground max-w-md mx-auto">
                   Adicione peças ao seu guarda-roupa para receber sugestões
-                  personalizadas
+                  personalizadas baseadas em análises climáticas
                 </p>
               </div>
             ) : (

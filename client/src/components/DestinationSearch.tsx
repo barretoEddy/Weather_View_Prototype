@@ -24,10 +24,15 @@ export function DestinationSearch({ onSearch }: DestinationSearchProps) {
   };
 
   return (
-    <Card className="p-6">
-      <div className="space-y-4">
+    <Card className="p-6 shadow-lg">
+      <div className="space-y-6">
         <div>
-          <label className="mb-2 block text-sm font-medium">
+          <h3 className="font-display text-xl font-semibold mb-6">
+            Planeje sua Viagem
+          </h3>
+        </div>
+        <div>
+          <label className="mb-3 block text-sm font-semibold">
             Para onde você vai?
           </label>
           <div className="relative">
@@ -44,7 +49,7 @@ export function DestinationSearch({ onSearch }: DestinationSearchProps) {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium">
+          <label className="mb-3 block text-sm font-semibold">
             Quando?
           </label>
           <Popover>

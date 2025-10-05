@@ -66,10 +66,10 @@ export function AddClothingForm({ onAdd }: AddClothingFormProps) {
   };
 
   return (
-    <Card className="p-6">
-      <form onSubmit={handleSubmit} className="space-y-4">
+    <div className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label className="mb-2 block text-sm font-medium">Nome da Peça</label>
+          <label className="mb-3 block text-sm font-semibold">Nome da Peça</label>
           <Input
             type="text"
             placeholder="Ex: Camiseta Branca"
@@ -80,7 +80,7 @@ export function AddClothingForm({ onAdd }: AddClothingFormProps) {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium">Categoria</label>
+          <label className="mb-3 block text-sm font-semibold">Categoria</label>
           <Select value={category} onValueChange={(v: any) => setCategory(v)}>
             <SelectTrigger data-testid="select-category">
               <SelectValue />
@@ -96,10 +96,10 @@ export function AddClothingForm({ onAdd }: AddClothingFormProps) {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium">
+          <label className="mb-3 block text-sm font-semibold">
             Tags Climáticas
           </label>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5">
             {availableTags.map((tag) => (
               <Badge
                 key={tag}
@@ -124,6 +124,6 @@ export function AddClothingForm({ onAdd }: AddClothingFormProps) {
           Adicionar ao Guarda-Roupa
         </Button>
       </form>
-    </Card>
+    </div>
   );
 }

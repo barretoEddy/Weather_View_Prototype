@@ -18,12 +18,14 @@ export function OutfitSuggestion({
   onUnlock 
 }: OutfitSuggestionProps) {
   return (
-    <Card className="p-6">
-      <div className="space-y-4">
+    <Card className="p-6 shadow-lg border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-background">
+      <div className="space-y-6">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            <h3 className="font-display text-lg font-semibold">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-primary/10">
+              <Sparkles className="h-6 w-6 text-primary" />
+            </div>
+            <h3 className="font-display text-xl font-semibold">
               Sugestão de Look
             </h3>
           </div>
@@ -50,16 +52,19 @@ export function OutfitSuggestion({
           </div>
         ) : (
           <>
-            <div className="rounded-lg bg-primary/10 p-4">
-              <p className="text-sm">
-                <span className="font-medium">Análise Climática:</span> {reason}
+            <div className="rounded-xl border bg-card p-5 shadow-sm">
+              <p className="text-sm leading-relaxed">
+                <span className="font-semibold text-primary">Análise Climática:</span> {reason}
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-              {items.map((item) => (
-                <WardrobeItem key={item.id} item={item} />
-              ))}
+            <div>
+              <p className="text-sm font-semibold mb-4">Peças Recomendadas</p>
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                {items.map((item) => (
+                  <WardrobeItem key={item.id} item={item} />
+                ))}
+              </div>
             </div>
           </>
         )}

@@ -1,4 +1,4 @@
-import { Cloud, CloudRain, Sun, Wind, Droplets, Thermometer } from "lucide-react";
+import { Cloud, CloudRain, Sun, Wind, Droplets, Thermometer, Sparkles } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -42,66 +42,73 @@ const conditionColors = {
 
 export function WeatherCard({ data }: WeatherCardProps) {
   return (
-    <Card className="p-6">
+    <Card className="p-6 shadow-lg">
       <div className="space-y-6">
-        <div>
+        <div className="pb-4 border-b">
           <h3 className="font-display text-2xl font-semibold">{data.location}</h3>
-          <p className="text-sm text-muted-foreground">{data.date}</p>
+          <p className="text-sm text-muted-foreground mt-1">{data.date}</p>
         </div>
 
-        <div className="flex items-center justify-between rounded-lg bg-accent p-4">
+        <div className="flex items-center justify-between rounded-xl bg-gradient-to-br from-primary/10 to-chart-3/10 p-6">
           <div>
-            <p className="text-sm text-muted-foreground">Temperatura</p>
-            <p className="font-mono text-3xl font-semibold">
+            <p className="text-sm text-muted-foreground mb-2">Temperatura Média</p>
+            <p className="font-mono text-5xl font-bold bg-gradient-to-r from-primary to-chart-3 bg-clip-text text-transparent">
               {data.temperature.avg}°C
             </p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground mt-2">
               Min {data.temperature.min}°C / Max {data.temperature.max}°C
             </p>
           </div>
-          <Thermometer className="h-12 w-12 text-primary" />
+          <Thermometer className="h-16 w-16 text-primary" />
         </div>
 
-        <div className="space-y-3">
-          <p className="text-sm font-medium">Condições Climáticas</p>
+        <div className="space-y-4">
+          <p className="text-sm font-semibold">Condições Climáticas</p>
           {data.conditions.map((condition, index) => {
             const Icon = conditionIcons[condition.type];
             return (
-              <div key={index} className="space-y-2">
+              <div key={index} className="space-y-2 p-3 rounded-lg bg-muted/50">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Icon className={`h-4 w-4 ${conditionColors[condition.type]}`} />
-                    <span className="text-sm">{condition.label}</span>
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-lg bg-background">
+                      <Icon className={`h-5 w-5 ${conditionColors[condition.type]}`} />
+                    </div>
+                    <span className="text-sm font-medium">{condition.label}</span>
                   </div>
-                  <span className="font-mono text-sm font-medium">
+                  <span className="font-mono text-sm font-semibold">
                     {condition.probability}%
                   </span>
                 </div>
-                <Progress value={condition.probability} className="h-2" />
+                <Progress value={condition.probability} className="h-2.5" />
               </div>
             );
           })}
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          <div className="rounded-lg bg-muted p-3">
-            <div className="flex items-center gap-2">
-              <Droplets className="h-4 w-4 text-chart-2" />
-              <span className="text-xs text-muted-foreground">Umidade</span>
+          <div className="rounded-xl bg-gradient-to-br from-chart-2/10 to-chart-2/5 p-4 border border-chart-2/20">
+            <div className="flex items-center gap-2 mb-3">
+              <div className="p-1.5 rounded-lg bg-background/80">
+                <Droplets className="h-5 w-5 text-chart-2" />
+              </div>
+              <span className="text-xs font-medium text-muted-foreground">Umidade</span>
             </div>
-            <p className="mt-1 font-mono text-xl font-semibold">{data.humidity}%</p>
+            <p className="font-mono text-2xl font-bold">{data.humidity}%</p>
           </div>
-          <div className="rounded-lg bg-muted p-3">
-            <div className="flex items-center gap-2">
-              <Wind className="h-4 w-4 text-chart-1" />
-              <span className="text-xs text-muted-foreground">Vento</span>
+          <div className="rounded-xl bg-gradient-to-br from-chart-1/10 to-chart-1/5 p-4 border border-chart-1/20">
+            <div className="flex items-center gap-2 mb-3">
+              <div className="p-1.5 rounded-lg bg-background/80">
+                <Wind className="h-5 w-5 text-chart-1" />
+              </div>
+              <span className="text-xs font-medium text-muted-foreground">Vento</span>
             </div>
-            <p className="mt-1 font-mono text-xl font-semibold">{data.windSpeed} km/h</p>
+            <p className="font-mono text-2xl font-bold">{data.windSpeed} km/h</p>
           </div>
         </div>
 
-        <div className="rounded-lg bg-primary/10 p-3">
-          <p className="text-xs text-muted-foreground">
+        <div className="rounded-lg border bg-primary/5 p-4">
+          <p className="text-xs text-muted-foreground text-center">
+            <Sparkles className="inline h-3 w-3 mr-1" />
             Dados fornecidos por NASA GPM IMERG & ERA5
           </p>
         </div>
